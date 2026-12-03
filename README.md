@@ -6,7 +6,8 @@ Install guide:
 
 Note: an Ollama account is not needed.
 
-    Ollama. Run the official install script: curl -fsSL https://ollama.com/install.sh | sh
+    Ollama.
+Run the official install script: curl -fsSL https://ollama.com/install.sh | sh
 
 Then install a model by running: ollama run llama3.1:latest
 
