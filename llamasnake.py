@@ -18,6 +18,15 @@ def show_chats():
     else:
         print(f"{YELLOW}no saved chats yet.{RESET}")
 
+def print_olds(messages):
+    if not messages:
+        return
+    for msg in messages:
+        if msg["role"] == "user":
+            print(f"{BOLD}ask the clanker:{RESET} {msg['content']}\n")
+        elif msg["role"] == "assistant":
+            print(f"{GREEN}{BOLD}clanker: {RESET}{GREEN}{msg['content']}{RESET}\n")
+
 # makes the data folder.
 storage_folder = "data"
 os.makedirs(storage_folder, exist_ok=True)
@@ -52,6 +61,7 @@ messages2 = []
 try:
     with open(storage_path, "r", encoding="utf-8") as file:
       messages2 = json.load(file)
+      print_olds(messages2)
 except (FileNotFoundError, json.JSONDecodeError):
     messages2 = []
 
@@ -94,12 +104,19 @@ try:
             try:
                 with open(storage_path, "r", encoding="utf-8") as file:
                   messages2 = json.load(file)
+                  print_olds(messages2)
             except (FileNotFoundError, json.JSONDecodeError):
                 messages2 = []
             continue
 
         elif usrmsg == "/help":
-            print(f"{CYAN}/exit - exits \n/reset - resets the current chat \n/changechat - switches chats.{RESET}")
+            print(f"{CYAN}/exit - exits \n/reset - resets the current chat. \n/changechat - switches chats.\n/delete - deletes the current chat.{RESET}")
+            continue
+
+        # deletes chats.
+        elif usrmsg == "/delete":
+            os.remove(storage_path)
+            show_chats()
             continue
 
         # otherwise, send the message to ollama.    
