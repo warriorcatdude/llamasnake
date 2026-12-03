@@ -10,6 +10,14 @@ MAGENTA = "\033[95m"
 BOLD = "\033[1m"
 RESET = "\033[0m"
 
+# shows chats.
+def show_chats():
+    files = os.listdir(storage_folder)
+    if files:
+        print(f"{YELLOW}saved chats: {', '.join(files)}{RESET}")
+    else:
+        print(f"{YELLOW}no saved chats yet.{RESET}")
+
 # makes the data folder.
 storage_folder = "data"
 os.makedirs(storage_folder, exist_ok=True)
@@ -21,9 +29,10 @@ client = OpenAI(
 )
 
 # chat switching.
+show_chats()
 clankerchat = input(f"\n{CYAN}{BOLD}please choose a chat file: {RESET}{CYAN}")
 if not clankerchat:
-    clankerchat = "chat.txt"
+    clankerchat = "chat"
 storage_path = os.path.join(storage_folder, clankerchat)
 
 # model switching.
@@ -76,10 +85,10 @@ try:
 
             with open(storage_path, "w", encoding="utf-8") as file:
                 json.dump(messages2, file, indent=2)
-        
+            show_chats()
             clankerchat = input(f"{CYAN}{BOLD}please choose a chat file: {RESET}{CYAN}")
             if not clankerchat:
-                clankerchat = "chat.txt"
+                clankerchat = "chat"
             storage_path = os.path.join(storage_folder, clankerchat)
             
             try:
