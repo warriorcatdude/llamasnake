@@ -33,7 +33,7 @@ def print_olds(messages):
             print(f"{GREEN}{BOLD}clanker: {RESET}{GREEN}{msg['content']}{RESET}\n")
 
 # makes the data folder.
-storage_folder = "data"
+storage_folder = "llama-data"
 os.makedirs(storage_folder, exist_ok=True)
 
 # connects to ollama.
@@ -74,10 +74,12 @@ def menu():
     print(f"3) change chats")
     print(f"4) leave llamasnake{RESET}")
     choice_menu = input(f"{YELLOW}{BOLD}>>{RESET}{YELLOW} ")
-    
+
+    # fallback.
     if not choice_menu:
             print_olds(messages2)
 
+    # exit code.
     elif choice_menu == "4":
         try:
             with open(storage_path, "w", encoding="utf-8") as file:
@@ -87,17 +89,17 @@ def menu():
 
         exit()
 
-
+    # clears clanker memory.
     elif choice_menu == "1":            
         if os.path.exists(storage_path):
             os.remove(storage_path)
-#            print(storage_path)
 
         print(f"{YELLOW}{BOLD}removed search history!!{RESET}\n")
         messages2 = []
 
         print_olds(messages2)
-    
+
+    # deletes chats.
     elif choice_menu == "2":
         show_chats()
         file2delete = input(f"{YELLOW}{BOLD}chat to delete: {RESET}{YELLOW} ")
@@ -108,10 +110,33 @@ def menu():
             os.remove(delete_path)
 
         print_olds(messages2)
+
+    # for changing chats.
+    elif choice_menu == "3":
+        with open(storage_path, "w", encoding="utf-8") as file:
+            json.dump(messages2, file, indent=2)
+        show_chats()
+        clankerchat = input(f"{CYAN}{BOLD}please choose a chat file: {RESET}{CYAN}")
+        if not clankerchat:
+            clankerchat = "chat"
+        storage_path = os.path.join(storage_folder, clankerchat)
+            
+        try:
+            with open(storage_path, "r", encoding="utf-8") as file:
+                messages2 = json.load(file)
+                print_olds(messages2)
+        except (FileNotFoundError, json.JSONDecodeError):
+            messages2 = []
+
+
         
     
 
     
+
+
+
+
 
 # resets chat.    
 def opr_reset():
