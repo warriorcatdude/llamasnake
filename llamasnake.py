@@ -10,6 +10,10 @@ MAGENTA = "\033[95m"
 BOLD = "\033[1m"
 RESET = "\033[0m"
 
+# clears terminal.
+def clear_terminal():
+    os.system('cls' if os.name == 'nt' else 'clear')
+
 # shows chats.
 def show_chats():
     files = os.listdir(storage_folder)
@@ -56,6 +60,24 @@ else:
 
 # for saving to "chat.txt" later.
 messages2 = []
+
+# menu. (WIP)
+def menu():
+    clear_terminal()
+    print("1) reset clanker memory")
+    print("2) delete chat")
+    print("3) change chats")
+    print("4) leave llamasnake")
+    choice_menu = input(">> ")
+
+    if not choice_menu:
+        print_olds(messages2)
+
+    
+
+    
+    
+
 
 # attempts to load the chat.
 try:
@@ -119,6 +141,9 @@ try:
             show_chats()
             continue
 
+        elif usrmsg == "/menu":
+            menu()
+            continue
         # otherwise, send the message to ollama.    
         else:
             messages2.append({"role": "user", "content": usrmsg})
@@ -136,6 +161,7 @@ try:
 
 # exit detection 2.
 except KeyboardInterrupt:
+    clear_terminal()clear_terminal()
     print(f"{YELLOW}{BOLD}\n\nexiting...\n")
 
 # exit detection 3.
