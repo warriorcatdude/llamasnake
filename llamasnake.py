@@ -128,6 +128,8 @@ def menu():
         except (FileNotFoundError, json.JSONDecodeError):
             messages2 = []
 
+    else:
+        print_olds(messages2)
 
         
     
@@ -166,55 +168,8 @@ try:
 
         # exit detection 1.
         if not usrmsg or usrmsg == "/exit":
-        
-#            with open(clankerchat, "w", encoding="utf-8") as file:
-#                json.dump(messages2, file, indent=2)
-                
             break
-
-        # for reseting the chat.
-        elif usrmsg == "/reset":
-            if os.path.exists(storage_path):
-                os.remove(storage_path)
-                menu()
-                
-            print(f"{YELLOW}{BOLD}removed search history!!{RESET}\n")
-            messages2 = []
-            continue
-
-        # chat switching.
-        elif usrmsg == "/changechat":
-
-            with open(storage_path, "w", encoding="utf-8") as file:
-                json.dump(messages2, file, indent=2)
-            show_chats()
-            clankerchat = input(f"{CYAN}{BOLD}please choose a chat file: {RESET}{CYAN}")
-            if not clankerchat:
-                clankerchat = "chat"
-            storage_path = os.path.join(storage_folder, clankerchat)
             
-            try:
-                with open(storage_path, "r", encoding="utf-8") as file:
-                  messages2 = json.load(file)
-                  print_olds(messages2)
-            except (FileNotFoundError, json.JSONDecodeError):
-                messages2 = []
-            continue
-
-        elif usrmsg == "/help":
-            print(f"{CYAN}/exit - exits \n/reset - resets the current chat. \n/changechat - switches chats.\n/delete - deletes the current chat.{RESET}")
-            continue
-
-        # deletes chats.
-        elif usrmsg == "/delete":
-            os.remove(storage_path)
-            show_chats()
-            continue
-
-        elif usrmsg == "/menu":
-            menu()
-            continue
-        # otherwise, send the message to ollama.    
         else:
             messages2.append({"role": "user", "content": usrmsg})
 
